@@ -913,6 +913,7 @@ function mark(c){const n=(REC[c]||[]).reduce((a,b)=>a+b,0),t=document.querySelec
   const main=$('#main'),nav=$('#nav');
   $('#no').textContent='高認GAMBA物理 ／ '+PAGE.field+' ／ 第'+PAGE.no+'単元';$('#ttl').textContent=PAGE.t;$('#sub').textContent=PAGE.s;
   main.appendChild(H('<div class="point"><b class="h">高認ではこう出る</b><br>'+PAGE.ex+'<div class="yomi">読み方：'+PAGE.y.map(([a,b])=>'<span>'+a+'（'+b+'）</span>').join('')+'</div></div>'));
+  main.appendChild(H('<div class="prn"><b class="h">🖨 江原予備校テキスト（見る・印刷する）</b><div>'+[['text','📄 テキスト'],['test','✏️ 確認テスト'],['ans','✅ 答えと解き方']].map(([k,t])=>'<a href="pdf/'+PAGE.id+'-'+k+'.pdf" target="_blank" rel="noopener">'+t+'</a>').join('')+'</div><small>それぞれA4で1枚です。開いた画面から，そのまま印刷できます。</small></div>'));
   const tag=u=>(u.opt?'<span class="tag opt">もう一歩</span>':'')+(u.neu?'<span class="tag neu">高認用に追加</span>':'');
   main.appendChild(H('<section class="ch" id="toc"><h2>目次　どのパターンから始める？</h2><div class="lead">上から順に進めば大丈夫です。'+(UNITS.some(u=>u.opt)?'<span class="tag opt" style="margin:0 4px">もう一歩</span>は，余力があるときに取り組みましょう。':'')+'</div><div class="toc">'+UNITS.map(u=>'<a class="tc" data-c="'+u.code+'" href="#'+u.code+'">'+(u.ex.fig?'<div class="ti">'+FIGHTML(u.ex,0)+'</div>':'')+'<div class="tt"><b>'+u.code+'</b> '+(SHORT[u.code]||'')+tag(u)+'</div><div class="td">'+u.title+'</div><div class="ck"></div></a>').join('')+'</div></section>'));
   PAGE.legs.forEach(l=>main.appendChild(H('<div class="legend">'+l+'</div>')));
