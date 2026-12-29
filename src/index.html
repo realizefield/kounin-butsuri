@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>高認GAMBA物理｜江原予備校</title>
+<meta name="claude:search" content="高卒認定試験 物理基礎の学習プログラム。単元表">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.f{margin:26px 0 8px;font-size:21px;color:var(--navy);border-left:8px solid var(--accent);padding-left:12px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.u{display:block;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink);box-shadow:0 2px 8px rgba(30,60,120,.07)}
+.u:hover{border-color:var(--accent)}.u.did{border-color:var(--ok);background:#f3fbf6}
+.u .n{font-size:13px;color:#667}.u h3{all:unset;display:block;font-size:19px;font-weight:700;color:var(--navy);line-height:1.5}
+.u .s{font-size:14.5px;color:#445;line-height:1.6}.pb{height:7px;background:#e6ebf5;border-radius:4px;margin-top:8px;overflow:hidden}.pb i{display:block;height:100%;background:var(--ok)}
+.u .r{font-size:12.5px;color:#667;margin-top:2px}.how{background:#fff;border-radius:14px;padding:12px 18px;margin-top:18px;box-shadow:0 2px 8px rgba(30,60,120,.07)}.how b{color:#D6006F}
+</style></head><body>
+<header><div class="sub">高卒認定試験「物理基礎」</div><h1>高認GAMBA物理</h1><p>1つずつ，自分のペースで進めば大丈夫です。</p></header>
+<main><div class="how"><b>進め方</b>　① 緑のわくのまとめを読む → ② ピンクの「動くポップ解説」を見る → ③ 例題を1ステップずつ見る → ④ 類題と確認問題を選んで答える。まちがえても，ヒントを見て何度でもやり直せます。<br><b>試験</b>　50分・20問・1問5点。4つの中から選ぶ形がほとんどです。<div id="cont"></div></div><div id="list"></div></main>
+<footer>© 江原予備校　GAMBAシステム　／　高認GAMBA物理<br>音声：VOICEVOX:四国めたん</footer>
+<script>
+const U={{UNITS}};{{SHORT}}
+let R={};try{R=JSON.parse(localStorage.getItem('kounin-gamba-butsuri-v1')||'{}')}catch(e){}
+let h='',f='';const st=u=>{const m=u.codes.filter(c=>!c[1]),n=c=>(R[c[0]]||[]).reduce((a,b)=>a+b,0);return[m.reduce((a,c)=>a+n(c),0),m.length*3]};
+U.forEach(u=>{if(u.field!==f){if(f)h+='</div>';f=u.field;h+='<h2 class="f" style="font-size:21px">'+f+'</h2><div class="g">'}const[a,b]=st(u);
+h+='<a class="u'+(a>=b?' did':'')+'" href="'+u.id+'.html"><div class="n">第'+u.no+'単元</div><h3>'+u.t+'</h3><div class="s">'+u.s+'</div><div class="pb"><i style="width:'+a/b*100+'%"></i></div><div class="r">'+(a>=b?'✓ できた！':a+'／'+b+'問')+'</div></a>'});
+document.getElementById('list').innerHTML=h+'</div>';
+const nx=U.find(u=>{const[a,b]=st(u);return a<b});if(nx&&Object.keys(R).length)document.getElementById('cont').innerHTML='<div class="pn" style="margin:10px 0 2px"><a href="'+nx.id+'.html">つづきから：'+nx.t+' ▶</a></div>';
+</script></body></html>
