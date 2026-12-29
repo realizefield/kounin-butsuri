@@ -19,8 +19,13 @@ for n in PAGES:
     i=s.index('図の見方：'); LEG[n]='' if wave else s[i:s.index('</div>',i)].rstrip('"\'+').replace('\\"','"')
     if n=='kouryu': i=s.index('const $='); app=s[i:s.index('</script>',i)]
 os.makedirs(OUT,exist_ok=True)
-for d in ('assets','units','vxp'):
+# vxp/kounin（J1〜J12 の声。tools/build.js で作る）は消さずに残す
+for d in ('assets','units'):
     shutil.rmtree(f'{OUT}/{d}',ignore_errors=True); os.makedirs(f'{OUT}/{d}')
+os.makedirs(f'{OUT}/vxp',exist_ok=True)
+for x in os.listdir(f'{OUT}/vxp'):
+    y=f'{OUT}/vxp/{x}'
+    if x!='kounin': shutil.rmtree(y) if os.path.isdir(y) else os.remove(y)
 json.dump(ALL,open('/tmp/an/all.json','w'))
 js="const ALL=JSON.parse(require('fs').readFileSync('/tmp/an/all.json','utf8'));console.log(JSON.stringify({plan:require('%s/plan.js'),neu:require('%s/new.js')(ALL)}))"%(HERE,HERE)
 r=json.loads(subprocess.run(['node','-e',js],capture_output=True,text=True,check=True).stdout)
@@ -58,7 +63,7 @@ for f in r['plan']:
                 for q in [p['ex'],*p['rui']]: caps[q.get('figAns')]=CAP[PG[c]]
                 if LEG[PG[c]] not in legs+['']: legs.append(LEG[PG[c]])
             if c in PG: used.setdefault(PG[c],set()).add(c)
-        vs=sorted({VX[PG[p['code']]] for p in pats if p['code'] in PG})
+        vs=sorted({VX[PG[p['code']]] for p in pats if p['code'] in PG})+(['kounin'] if any(p['neu'] for p in pats) else [])
         U=dict(id=id,no=n,field=f['f'],t=u['t'],s=u['s'],ex=u['ex'],y=[w.split('=') for w in u['y'].split(',')],vx=vs,codes=[[p['code'],p['opt']] for p in pats])
         units.append(U)
         open(f'{OUT}/units/{id}.js','w').write('const PAGE='+json.dumps({**U,'caps':caps,'legs':legs},ensure_ascii=False)+';\nconst UNITS='+json.dumps(pats,ensure_ascii=False)+';\nconst FIG='+json.dumps(figs)+';\n')
@@ -67,6 +72,8 @@ for U in units:
     open(f"{OUT}/{U['id']}.html",'w').write(open(f'{HERE}/unit.html').read().replace('{{T}}',U['t']).replace('{{ID}}',U['id']).replace('{{NEXT}}',f'<a href="{nx["id"]}.html">次の単元：{nx["t"]} ▶</a>' if nx else '').replace('{{PREV}}',f'<a href="{units[U["no"]-2]["id"]}.html">◀ 前の単元</a>' if U['no']>1 else '').replace('{{VX}}',('<script src="vxp/engine.js"></script>'+''.join(f'<script src="vxp/les-{v}.js"></script><script src="vxp/{v}/t.js"></script>' for v in U['vx'])) if U['vx'] else ''))
 open(f'{OUT}/index.html','w').write(open(f'{HERE}/index.html').read().replace('{{UNITS}}',json.dumps(units,ensure_ascii=False)).replace('{{SHORT}}',re.search(r'const SHORT=\{.*?\};',app,re.S).group(0)))
 # ---- 声 ----
+TK=json.loads(re.search(r'=(\{.*\});\n',open(f'{OUT}/vxp/kounin/t.js').read()).group(1)); assert set(TK)==set(NEW),set(NEW)^set(TK)
+shutil.copy(f'{HERE}/les-kounin.js',f'{OUT}/vxp/')
 shutil.copy(f'{SRC}/vxp/engine.js',f'{OUT}/vxp/')
 nm=0
 for pg,cs in used.items():
